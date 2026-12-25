@@ -1,0 +1,26 @@
+node_modules/
+dist/
+target/
+.env
+.env.*
+!.env.example
+docs/*
+!docs/images/
+!docs/run-with-docker.md
+*.zip
+
+# moon runtime cache
+.moon/cache/
+
+# Leftovers from the old Next.js editor (video-studio / ai-voice branches)
+apps/web/.next/
+apps/web/.content-collections/
+apps/web/next-env.d.ts
+*.tsbuildinfo
+*.playwright-cli/
+*.vscode/
+
+# Early local design experiments; not the current product specification
+# /design-prototype/
+apps/.DS_Store
+apps/classic/.DS_Store

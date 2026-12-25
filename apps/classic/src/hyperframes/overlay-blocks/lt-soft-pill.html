@@ -1,0 +1,135 @@
+<!-- hyperframes-registry-item: lt-soft-pill -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
+      body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      #root .lt {
+        position: absolute;
+        left: 120px;
+        bottom: 120px;
+      }
+      #root .lt-pill {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        background: #ffffff;
+        border-radius: 999px;
+        padding: 20px 40px 20px 26px;
+        box-shadow: 0 16px 46px rgba(15, 17, 21, 0.2);
+        transform-origin: 0% 100%;
+        will-change: transform;
+      }
+      #root .lt-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ff5a36;
+        flex-shrink: 0;
+      }
+      #root .lt-text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      #root .lt-name {
+        font-size: 46px;
+        font-weight: 700;
+        color: #0f1115;
+        line-height: 1.04;
+        letter-spacing: -0.015em;
+        white-space: nowrap;
+      }
+      #root .lt-role {
+        font-size: 25px;
+        font-weight: 400;
+        color: #5a6170;
+        line-height: 1.2;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="lt-soft-pill"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+      data-start="0"
+      data-duration="__SECONDS__"
+    >
+      <div id="lt-clip" class="clip" data-start="0" data-duration="__SECONDS__" data-track-index="0">
+        <div id="lt" class="lt">
+          <div id="lt-pill" class="lt-pill">
+            <div id="lt-dot" class="lt-dot"></div>
+            <div class="lt-text">
+              <div id="lt-name" class="lt-name"></div>
+              <div id="lt-role" class="lt-role"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      var wrap = document.getElementById("lt");
+      var pill = document.getElementById("lt-pill");
+      var dot = document.getElementById("lt-dot");
+      var nameEl = document.getElementById("lt-name");
+      var role = document.getElementById("lt-role");
+
+      // OpenCut: one line of text, no role; larger and higher in a vertical frame, never wider than it.
+      nameEl.textContent = __TEXT__;
+      role.style.display = "none";
+      var k = Math.min(__HEIGHT__ > __WIDTH__ ? 1.6 : 1, (__WIDTH__ * 0.86) / pill.offsetWidth);
+      if (__HEIGHT__ > __WIDTH__ || k < 1) {
+        wrap.style.transformOrigin = "0 0";
+        wrap.style.transform = "scale(" + k + ")";
+        wrap.style.left = Math.round((__WIDTH__ - pill.offsetWidth * k) / 2) + "px";
+      }
+      if (__HEIGHT__ > __WIDTH__) {
+        wrap.style.bottom = "auto";
+        wrap.style.top = Math.round(__HEIGHT__ * 0.3) + "px";
+      }
+
+      // Pill scales up from the lower-left anchor, dot pulses in, text settles.
+      gsap.set(pill, { scale: 0.88, y: 18, opacity: 0 });
+      gsap.set(dot, { scale: 0 });
+      gsap.set([nameEl, role], { opacity: 0, x: -10 });
+
+      // OpenCut: a short label pops in faster, so the entrance ends before the exit.
+      var K = Math.min(1, (__SECONDS__ - 0.5) / 1.2);
+      tl.to(pill, { scale: 1, y: 0, opacity: 1, duration: 0.55 * K, ease: "back.out(1.7)" }, 0.1 * K);
+      tl.to(dot, { scale: 1, duration: 0.4 * K, ease: "back.out(3)" }, 0.4 * K);
+      tl.to(nameEl, { opacity: 1, x: 0, duration: 0.45 * K, ease: "power3.out" }, 0.42 * K);
+      tl.to(role, { opacity: 1, x: 0, duration: 0.45 * K, ease: "power3.out" }, 0.5 * K);
+
+      // Exit: settle down + hard kill.
+      tl.to(pill, { scale: 0.94, y: 14, opacity: 0, duration: 0.35, ease: "power2.in" }, __SECONDS__ - 0.5);
+      tl.set(wrap, { visibility: "hidden" }, __SECONDS__ - 0.05);
+
+      window.__timelines["lt-soft-pill"] = tl;
+    </script>
+  </body>
+</html>
