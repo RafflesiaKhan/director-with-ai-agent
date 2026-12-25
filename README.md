@@ -31,7 +31,7 @@ cp docker/.env.example .env
 docker compose up
 ```
 
-Open <http://localhost:3102>. The first build takes several minutes and needs about 5 GB. To use the AI features, add your keys to `.env` and start it again. The [Docker guide](docs/run-with-docker.md) covers each step, including Windows, updates and backups.
+Open <http://localhost:3102>. The first build takes several minutes and needs about 5 GB of disk space. Give Docker 8 GB of memory if you can; the build fails with 2 GB. To use the AI features, add your keys to `.env` and start it again. The [Docker guide](docs/run-with-docker.md) covers each step, including Windows, updates and backups.
 
 ### Option 2: Run from source
 

@@ -4,7 +4,7 @@ You need an internet connection and room for a large image and temporary build f
 
 ## Start here
 
-1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [Git](https://git-scm.com/downloads). Open Docker Desktop and wait for the engine to start.
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [Git](https://git-scm.com/downloads). Open Docker Desktop and wait for the engine to start. Give Docker 8 GB of memory if you can; the build fails with 2 GB. On Mac the limit is in **Settings → Resources**. On Windows with WSL 2 it is the `memory` line in your `.wslconfig` file, and is normally half of your computer's memory.
 2. Open Terminal on Mac or PowerShell on Windows. Run these lines one at a time.
 
    ```sh
@@ -58,5 +58,7 @@ Classic saves local projects, media, brand files, link imports, HyperFrames rend
 To copy the server files out, close the editor tab and run `docker compose cp editor:/workspace ./classic-backup` before stopping the container. Choose a new destination for each backup. Keep backups private. Avoid **Delete volume**, Docker factory resets and `docker compose down -v` because these can erase the workspace.
 
 If the page does not open, check Docker Desktop is running, then use `docker compose ps` in another terminal in the same folder. Look for **healthy**. If port 3102 is busy, stop the other copy first. If the build cannot download packages or fonts, check your internet connection and retry with `docker compose up --build`.
+
+If the build stops with **cannot allocate memory**, raise Docker's memory limit (step 1) and run `docker compose up --build` again.
 
 If the editor stops during rendering, run `docker compose ps -a`. Exit 137 can mean Docker ran out of memory. Finish other builds, give Docker more memory if available and run `docker compose up` again. A 6 GB test VM ran out of memory during a simultaneous second architecture build and render. You only need the normal build for your computer.

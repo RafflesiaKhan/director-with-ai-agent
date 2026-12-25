@@ -28,6 +28,7 @@ COPY --from=build /app/public ./public
 COPY --from=build /app/src/hyperframes/skills ./src/hyperframes/skills
 COPY --from=build /app/src/hyperframes/overlay-blocks ./src/hyperframes/overlay-blocks
 COPY --from=build /app/src/style-library/styles ./src/style-library/styles
+COPY --from=build /app/src/openfilm-library/pages ./src/openfilm-library/pages
 COPY --from=build --chown=node:node /app/.next ./.next
 EXPOSE 3000
 CMD ["node", "node_modules/next/dist/bin/next", "start", "--hostname", "0.0.0.0", "--port", "3000"]
