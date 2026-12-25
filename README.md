@@ -147,7 +147,7 @@ Every tool is a tab in the editor's left panel and works without the Director. T
 
 | Tab | What it does | Needs |
 | --- | --- | --- |
-| HyperFrames | Turns a prompt into an animated clip | A supported chat provider key; ElevenLabs for narration |
+| HyperFrames | Turns a prompt into an animated clip | OpenAI, Anthropic, xAI, Kimi or DeepSeek key; ElevenLabs for narration |
 | AI Voice | Narration with Gemini, or with [Voice Studio](https://github.com/debpalash/VoiceStudio) on your computer | Gemini key, or Voice Studio running |
 | ElevenLabs | Narration with a voice search, samples and writing tips | ElevenLabs key |
 | AI Image | One image from a prompt | Gemini or OpenAI key |
@@ -189,7 +189,8 @@ Add only the keys you want to use. When you run the editor on your computer, key
 | `OPENAI_API_KEY` | Director, Editor agent, HyperFrames, images |
 | `ANTHROPIC_API_KEY` | Director, Editor agent, HyperFrames |
 | `XAI_API_KEY` | Director, Editor agent, HyperFrames |
-| `MOONSHOT_API_KEY` | Director and Editor agent with Kimi |
+| `MOONSHOT_API_KEY` | Director, Editor agent, HyperFrames (Kimi) |
+| `DEEPSEEK_API_KEY` | HyperFrames only |
 | `GEMINI_API_KEY` | Voices and images |
 | `ELEVENLABS_API_KEY` | Voices, and exact word timings for captions |
 | `PEXELS_API_KEY`, `PIXABAY_API_KEY`, `FREESOUND_API_KEY`, `KLIPY_API_KEY`, `YOUTUBE_API_KEY` | Stock media, sound effects, GIFs, video details |
