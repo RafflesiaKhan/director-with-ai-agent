@@ -25,7 +25,7 @@ export function cliAuthFromCredential(raw: unknown) {
 	const auth: OAuthClientProvider = {
 		redirectUrl: "http://127.0.0.1/callback",
 		clientMetadata: {
-			client_name: "OpenCut Director using OpenArt CLI login",
+			client_name: "Director with AI Agent using OpenArt CLI login",
 			redirect_uris: ["http://127.0.0.1/callback"],
 			token_endpoint_auth_method: "none",
 		},

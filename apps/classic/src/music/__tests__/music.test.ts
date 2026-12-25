@@ -175,7 +175,7 @@ test("Wikimedia uses identified API requests, offset pagination and per-file met
 	expect(url.searchParams.get("gsroffset")).toBe("12");
 	expect(url.searchParams.get("prop")).toBe("videoinfo");
 	expect(JSON.stringify(fetchSpy.mock.calls[0][1]?.headers)).toContain(
-		"OpenCutClassic",
+		"DirectorWithAIAgent",
 	);
 	expect(result.items[0].creator).toBe("Artist & Friend");
 	expect(result.hasMore).toBe(true);
@@ -259,7 +259,7 @@ test("download follows trusted redirects with the music user agent and keeps the
 	expect(response.status).toBe(200);
 	expect(response.headers.get("content-type")).toBe("audio/flac");
 	expect(fetchSpy.mock.calls[1][1]?.headers).toMatchObject({
-		"User-Agent": expect.stringContaining("OpenCutClassic"),
+		"User-Agent": expect.stringContaining("DirectorWithAIAgent"),
 	});
 	expect(fetchSpy).toHaveBeenCalledTimes(3);
 });

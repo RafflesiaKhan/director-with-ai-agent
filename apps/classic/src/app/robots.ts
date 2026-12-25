@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/site/brand";
 
 export default function robots(): MetadataRoute.Robots {
 	return {
@@ -8,6 +7,5 @@ export default function robots(): MetadataRoute.Robots {
 			allow: "/",
 			disallow: ["/_next/", "/projects/", "/editor/"],
 		},
-		sitemap: `${SITE_URL}/sitemap.xml`,
 	};
 }

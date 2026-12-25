@@ -102,7 +102,7 @@ export function styleCredit(entry: CatalogueEntry) {
 	const link = entry.path
 		? `${source.url}/blob/${entry.version}/${entry.path}`
 		: `${source.url}/tree/${entry.version}/styles/${entry.slug}`;
-	return `${by} (${link}), ${source.licence} (${source.licenceUrl}). Adapted: ${entry.source === "huashu" ? "translated from Chinese and " : ""}summarised for OpenCut guidelines.`;
+	return `${by} (${link}), ${source.licence} (${source.licenceUrl}). Adapted: ${entry.source === "huashu" ? "translated from Chinese and " : ""}summarised for brand guidelines.`;
 }
 
 /** A library style as a new, editable guideline style (plan 33 · mapping). */

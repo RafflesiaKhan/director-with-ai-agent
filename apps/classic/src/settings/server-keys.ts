@@ -39,7 +39,7 @@ export function guardProviderRequest(request: Request) {
 		(site && site !== "same-origin" && site !== "none") ||
 		((origin || request.method !== "GET") && origin !== `${scheme}://${host}`)
 	)
-		return providerError("Open this feature from the same OpenCut page.", 403);
+		return providerError("Open this feature from the same editor page.", 403);
 }
 
 export function providerKey(request: Request, provider: KeyProvider) {

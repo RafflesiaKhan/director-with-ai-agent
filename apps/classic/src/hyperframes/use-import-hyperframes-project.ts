@@ -121,7 +121,7 @@ export function useImportHyperframesProject() {
 		const error =
 			assets.length !== files.length ||
 			assets.some((asset) => asset.duration == null)
-				? "OpenCut could not read all the project's media."
+				? "The editor could not read all the project's media."
 				: editor.project.getActive()?.metadata.id !== projectId ||
 						editor.scenes.getActiveScene().id !== sceneId
 					? "The active scene changed. Import the project again in the destination scene."

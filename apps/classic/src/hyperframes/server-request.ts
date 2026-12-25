@@ -20,7 +20,7 @@ export function hyperframesWorkspaceRoot() {
 export function notLocalHyperframesRequest(request: Request) {
 	return notLocalRequest(
 		request,
-		"HyperFrames is only available from a local OpenCut page.",
+		"HyperFrames is only available from a local editor page.",
 	);
 }
 

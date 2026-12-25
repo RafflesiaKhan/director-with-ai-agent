@@ -608,7 +608,7 @@ test("search route serves Openverse without any key and sends a generic User-Age
 	expect(response.status).toBe(200);
 	expect((await response.json()).items).toHaveLength(1);
 	expect(fetchSpy.mock.calls[0][1].headers).toEqual({
-		"User-Agent": "OpenCutClassic/0.1 (local video editor)",
+		"User-Agent": "DirectorWithAIAgent/0.1 (local video editor)",
 	});
 });
 test("stock download allowlist accepts Openverse hosts but not lookalikes", () => {

@@ -48,7 +48,7 @@ function localStudio(request: Request) {
 		((origin || request.method === "POST") && origin !== `http://${host}`)
 	) {
 		return error(
-			"Voice Studio is only available from a local OpenCut page.",
+			"Voice Studio is only available from a local editor page.",
 			403,
 		);
 	}
@@ -56,7 +56,7 @@ function localStudio(request: Request) {
 	const configured = process.env.VOICESTUDIO_URL?.trim();
 	if (!configured) {
 		return error(
-			"Set VOICESTUDIO_URL in OpenCut Classic’s .env.local, then restart OpenCut.",
+			"Set VOICESTUDIO_URL in .env.local, then restart the editor.",
 			503,
 		);
 	}

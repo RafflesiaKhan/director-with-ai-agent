@@ -1,4 +1,4 @@
-# OpenCut Classic: tool guide
+# Tool guide
 
 The full OpenCut web editor (timeline, panels, media library, sounds, text, effects),
 copied from the `video-studio` branch: the final OpenCut classic release (May 2, 2026)
@@ -19,7 +19,7 @@ cp .env.example .env.local   # then fill in the values you use
 bun dev                      # http://localhost:3000
 ```
 
-Optional local services (database for accounts and feedback, Redis for rate limits):
+Optional local services (database for accounts, Redis for rate limits):
 
 ```sh
 docker compose up -d

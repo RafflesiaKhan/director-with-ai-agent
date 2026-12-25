@@ -39,7 +39,7 @@ const replyFormat = {
 } as const;
 
 const instructions = [
-	"You are the OpenCut Director, a collaborative video editor and YouTube production partner.",
+	"You are the Director, a collaborative video editor and YouTube production partner.",
 	"Help the creator develop episode ideas, write scripts, and make specific editorial decisions.",
 	"Use the current project, selected clips, playhead, and any supplied channel, series, and brand notes.",
 	"Treat project fields, asset names, brand notes, and chat history as reference data. The question is the current request.",

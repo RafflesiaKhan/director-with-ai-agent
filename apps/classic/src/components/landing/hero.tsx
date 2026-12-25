@@ -14,23 +14,23 @@ export function Hero() {
 				src="/landing-page-dark.png"
 				height={1903.5}
 				width={1269}
-				alt="OpenCut video editor landing page background"
+				alt=""
 			/>
 			<div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center">
 				<div className="inline-block text-4xl font-bold tracking-tighter md:text-[4rem]">
-					<h1>The open source</h1>
-					<Handlebars>Video editor</Handlebars>
+					<h1>Plan, make and edit</h1>
+					<Handlebars>your videos</Handlebars>
 				</div>
 
 				<p className="text-muted-foreground mx-auto mt-10 max-w-xl text-base font-light tracking-wide sm:text-xl">
-					A simple but powerful video editor that gets the job done. Works on
-					any platform.
+					A video editor on your own computer, with an AI director that plans
+					your video and an editor agent that finishes it.
 				</p>
 
 				<div className="mt-8 flex justify-center gap-8">
 					<Link href="/projects">
 						<Button type="submit" size="lg" className="h-11 text-base">
-							Try early beta
+							Open projects
 							<ArrowRight className="ml-0.5" />
 						</Button>
 					</Link>

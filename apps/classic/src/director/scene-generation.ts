@@ -339,7 +339,7 @@ export function sceneGeneration(editor: EditorCore, scope: GenerationScope) {
 		signal?.throwIfAborted();
 		context();
 		if (processed.length !== 1 || processed[0].type !== type)
-			throw new Error("OpenCut could not read the generated asset.");
+			throw new Error("The editor could not read the generated asset.");
 		const asset = await editor.media.addMediaAsset({
 			projectId: scope.projectId,
 			asset: processed[0],

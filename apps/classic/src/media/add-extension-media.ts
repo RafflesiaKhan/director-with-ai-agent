@@ -31,7 +31,7 @@ export async function addExtensionMedia(
 	options?.signal?.throwIfAborted();
 	const error =
 		!assets.length || assets.length !== files.length
-			? "OpenCut could not read all the selected media."
+			? "The editor could not read all the selected media."
 			: (options?.expectedProjectId !== undefined &&
 						options.expectedProjectId !== projectId) ||
 					editor.project.getActive()?.metadata.id !== projectId ||

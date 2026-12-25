@@ -99,7 +99,7 @@ export async function POST(request: Request) {
 		request.headers.get("origin") !== origin ||
 		(site && site !== "same-origin")
 	) {
-		return json({ error: "Open OpenArt from a local OpenCut page." }, 403);
+		return json({ error: "Open OpenArt from a local editor page." }, 403);
 	}
 	if (
 		request.headers.get("content-type")?.split(";")[0] !== "application/json"
@@ -133,7 +133,7 @@ export async function POST(request: Request) {
 		});
 		return response;
 	}
-	const client = new Client({ name: "OpenCut Director", version: "1.0.0" });
+	const client = new Client({ name: "Director with AI Agent", version: "1.0.0" });
 	if (typeof body?.action === "string" && body.action.startsWith("image_")) {
 		if (!activeAuth || !connected)
 			return json(
@@ -266,7 +266,7 @@ export async function POST(request: Request) {
 	const auth: OAuthClientProvider = {
 		redirectUrl,
 		clientMetadata: {
-			client_name: "OpenCut Director",
+			client_name: "Director with AI Agent",
 			redirect_uris: [redirectUrl],
 			grant_types: ["authorization_code", "refresh_token"],
 			token_endpoint_auth_method: "none",
@@ -336,7 +336,7 @@ export async function POST(request: Request) {
 export async function GET(request: Request) {
 	const origin = localOrigin(request);
 	if (!origin)
-		return json({ error: "Open OpenArt from a local OpenCut page." }, 403);
+		return json({ error: "Open OpenArt from a local editor page." }, 403);
 	const current = getSession(request, origin);
 	const pending = current?.session.pending;
 	const params = new URL(request.url).searchParams;

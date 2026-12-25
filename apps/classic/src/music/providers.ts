@@ -8,7 +8,7 @@ import {
 	type MusicRequest,
 } from "./types";
 
-export const MUSIC_USER_AGENT = "OpenCutClassic/0.1 (local video editor)";
+export const MUSIC_USER_AGENT = "DirectorWithAIAgent/0.1 (local video editor)";
 const openverseItem = z.object({
 	id: z.string().uuid(),
 	title: z.string().nullish(),

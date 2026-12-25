@@ -97,7 +97,7 @@ export async function addLibraryPage(
 
 	const existing = findAsset();
 	if (!existing && !processed)
-		throw new Error("OpenCut could not read the finished clip.");
+		throw new Error("The editor could not read the finished clip.");
 	const addAsset = existing
 		? null
 		: new AddMediaAssetCommand(projectId, {

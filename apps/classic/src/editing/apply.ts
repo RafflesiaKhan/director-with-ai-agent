@@ -332,7 +332,7 @@ export async function applyEditPlan(
 		: [];
 	signal?.throwIfAborted();
 	if (processed.length !== toAdd.length)
-		throw new Error("OpenCut could not read the downloaded sounds.");
+		throw new Error("The editor could not read the downloaded sounds.");
 
 	// Cards and callouts render on the local server as transparent clips, also before
 	// anything changes. The server reuses an identical render, and the project reuses
@@ -370,7 +370,7 @@ export async function applyEditPlan(
 		: [];
 	signal?.throwIfAborted();
 	if (renderedAssets.length !== rendered.length)
-		throw new Error("OpenCut could not read the rendered overlays.");
+		throw new Error("The editor could not read the rendered overlays.");
 
 	// From here on nothing awaits; the draft is read again, as it is now.
 	const project = editor.project.getActive();

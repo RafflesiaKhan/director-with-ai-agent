@@ -1,8 +1,8 @@
-# OpenCut Director with AI Agent
+# Director with AI Agent
 
 **An open-source video editor you can direct by chat.** Describe a video in chat. The Director writes the story, makes the pictures and the narration, and places everything on a normal timeline you can edit by hand.
 
-It is built on [OpenCut Classic](https://github.com/opencut-app/opencut-classic), runs on your own computer, and uses your own AI provider keys. The editor itself works without any keys.
+It runs on your own computer and uses your own AI provider keys. The editor itself works without any keys.
 
 ![The editor with a finished draft: scenes on the left, preview in the middle, the Director chat on the right, and the timeline below](docs/images/editor.jpg)
 
@@ -25,8 +25,8 @@ It is built on [OpenCut Classic](https://github.com/opencut-app/opencut-classic)
 You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [Git](https://git-scm.com/downloads). FFmpeg, yt-dlp, Chromium and the HyperFrames CLI are included in the image.
 
 ```sh
-git clone https://github.com/RafflesiaKhan/opencut-director-with-ai-agent.git
-cd opencut-director-with-ai-agent
+git clone https://github.com/RafflesiaKhan/director-with-ai-agent.git
+cd director-with-ai-agent
 cp docker/.env.example .env
 docker compose up
 ```
@@ -38,8 +38,8 @@ Open <http://localhost:3102>. The first build takes several minutes and needs ab
 You need [Bun](https://bun.sh). HyperFrames also needs Node and FFmpeg, and importing from a link needs [yt-dlp](https://github.com/yt-dlp/yt-dlp).
 
 ```sh
-git clone https://github.com/RafflesiaKhan/opencut-director-with-ai-agent.git
-cd opencut-director-with-ai-agent/apps/classic
+git clone https://github.com/RafflesiaKhan/director-with-ai-agent.git
+cd director-with-ai-agent/apps/classic
 bun install
 cp .env.example .env.local
 bun dev

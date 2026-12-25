@@ -4,7 +4,6 @@ import "./globals.css";
 import { Toaster } from "../components/ui/sonner";
 import { TooltipProvider } from "../components/ui/tooltip";
 import { baseMetaData } from "./metadata";
-import { LocalTelemetry } from "@/settings/local-telemetry";
 import { DM_Sans, JetBrains_Mono } from "next/font/google";
 
 const siteFont = DM_Sans({
@@ -38,7 +37,6 @@ export default function RootLayout({
 					<TooltipProvider>
 						<Toaster />
 						<ApiKeysDialog />
-						<LocalTelemetry disabled={process.env.NODE_ENV === "development"} />
 						{children}
 					</TooltipProvider>
 				</ThemeProvider>

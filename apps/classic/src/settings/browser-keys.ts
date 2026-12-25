@@ -99,7 +99,7 @@ export function providerFetch(
 	init?: RequestInit,
 ) {
 	if (!/^\/api\/[a-z][a-z0-9/-]*(?:\?[^#]*)?$/.test(path))
-		throw new Error("Expected an OpenCut API path.");
+		throw new Error("Expected an editor API path.");
 	return fetch(path, {
 		...init,
 		headers: providerHeaders(providers, init?.headers),

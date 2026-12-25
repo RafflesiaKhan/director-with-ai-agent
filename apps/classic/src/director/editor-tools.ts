@@ -886,7 +886,7 @@ function createClassicEditorTools(editor: EditorCore) {
 		const { AddMediaAssetCommand } = await import("@/commands/media");
 		const [asset] = await processMediaAssets({ files: [file] });
 		signal?.throwIfAborted();
-		if (!asset) throw new Error("OpenCut could not read the downloaded file.");
+		if (!asset) throw new Error("The editor could not read the downloaded file.");
 		const add = new AddMediaAssetCommand(projectId, {
 			...asset,
 			name: info.title,

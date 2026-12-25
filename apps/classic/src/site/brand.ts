@@ -1,13 +1,9 @@
-export const SITE_URL = "https://opencut.app";
-
 export const SITE_INFO = {
-	title: "OpenCut",
-	description:
-		"A simple but powerful video editor that gets the job done. In your browser.",
-	url: SITE_URL,
-	openGraphImage: "/open-graph/default.jpg",
-	twitterImage: "/open-graph/default.jpg",
-	favicon: "/favicon.ico",
+	title: "Director with AI Agent",
+	description: "Plan, make and edit videos with AI tools on your own computer.",
 };
 
-export const DEFAULT_LOGO_URL = "/logos/opencut/svg/logo.svg";
+export const DEFAULT_LOGO_URL = "/logo.svg";
+
+export const REPO_URL =
+	"https://github.com/RafflesiaKhan/director-with-ai-agent";

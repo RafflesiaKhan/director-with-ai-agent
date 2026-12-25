@@ -8,8 +8,8 @@ You need an internet connection and room for a large image and temporary build f
 2. Open Terminal on Mac or PowerShell on Windows. Run these lines one at a time.
 
    ```sh
-   git clone https://github.com/RafflesiaKhan/opencut-director-with-ai-agent.git
-   cd opencut-director-with-ai-agent
+   git clone https://github.com/RafflesiaKhan/director-with-ai-agent.git
+   cd director-with-ai-agent
    ```
 
 3. Make a private settings file **once**. Skip this step if you already have a file named `.env`.

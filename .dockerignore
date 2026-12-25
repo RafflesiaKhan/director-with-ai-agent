@@ -4,7 +4,6 @@
 !apps/classic/bunfig.toml
 !apps/classic/tsconfig.json
 !apps/classic/*.config.*
-!apps/classic/content-collections.ts
 !apps/classic/src/**
 !apps/classic/public/**
 **/.env*

@@ -14,12 +14,9 @@ import Link from "next/link";
 import { RenameProjectDialog } from "@/project/components/rename-project-dialog";
 import { DeleteProjectDialog } from "@/project/components/delete-project-dialog";
 import { useRouter } from "next/navigation";
-import { FaDiscord } from "react-icons/fa6";
 import { ExportButton } from "./export-button";
-import { FeedbackPopover } from "@/feedback/components/feedback-popover";
 import { ThemeToggle } from "../theme-toggle";
-import { DEFAULT_LOGO_URL } from "@/site/brand";
-import { SOCIAL_LINKS } from "@/site/social";
+import { DEFAULT_LOGO_URL, REPO_URL } from "@/site/brand";
 import { toast } from "sonner";
 import { useEditor } from "@/editor/use-editor";
 import { CommandIcon, Logout05Icon } from "@hugeicons/core-free-icons";
@@ -43,7 +40,15 @@ export function EditorHeader({
 				<VideoStyleLabel />
 			</div>
 			<nav className="flex items-center gap-1.5">
-				<FeedbackPopover />
+				<Button variant="outline" className="h-8" asChild>
+					<Link
+						href={`${REPO_URL}/issues`}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Send feedback
+					</Link>
+				</Button>
 				<ExportButton />
 				<Button
 					variant={assistant === "director" ? "secondary" : "ghost"}
@@ -188,18 +193,6 @@ function ProjectDropdown() {
 						icon={<HugeiconsIcon icon={CommandIcon} />}
 					>
 						Shortcuts
-					</DropdownMenuItem>
-
-					<DropdownMenuSeparator />
-
-					<DropdownMenuItem asChild icon={<FaDiscord className="size-4!" />}>
-						<Link
-							href={SOCIAL_LINKS.discord}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							Discord
-						</Link>
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>

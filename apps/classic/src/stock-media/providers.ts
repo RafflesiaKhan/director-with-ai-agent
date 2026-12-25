@@ -32,7 +32,7 @@ const video = z.object({
 	user: z.object({ name: z.string() }),
 	video_files: z.array(videoFile),
 });
-export const OPENVERSE_USER_AGENT = "OpenCutClassic/0.1 (local video editor)";
+export const OPENVERSE_USER_AGENT = "DirectorWithAIAgent/0.1 (local video editor)";
 const OPENVERSE_LICENSES = {
 	cc0: {
 		name: "CC0 1.0",
